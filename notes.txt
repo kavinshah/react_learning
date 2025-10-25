@@ -1,0 +1,219 @@
+Resources:
+- https://www.freecodecamp.org/news/react-for-beginners-handbook/#requirements
+
+
+1. Creating a JSX element:
+In the example below, we have a JSX element with a <div> and a child <p>. The div element has a class ‘myDiv’.
+Ex. {/*This is a JSX element*/}
+const element = <div className=myDiv’>
+<p>Hello JSX!</p>
+</div>
+
+2. Rendering JSX on client side:
+Syntax: ReactDOM.render(childComponent, ParentComponent)
+Ex. ReactDOM.render(someJSXcomponent, document.getElementById(‘root’))
+Similarly, we can render class component to the DOM:
+ReactDOM.render(<App />, document.getElementById(‘root’));
+
+3. Closing tags in JSX:
+All JSX elements are required to have closing tags unlike few HTML tags. For eg. <br> tag is HTML is self-closing and does not require a closing tag, whereas, it is a syntax error in JSX and you need to have a closing tag for all JSX elements.
+
+
+4. React components:
+There are 2 ways to create a react component.
+A. Using JavaScript functions: This creates a stateless functional component. We can define components using ES6 arrow functions.
+Ex. const DemoComponent = function(){
+return(
+	<div>
+		<p>This is a React element</p>
+	</div>
+	)
+       }
+	
+B. Using Class: We usually extend an ES6 class with React.Component to inherit all the state and lifecycle features.
+It is always a good idea to call super(props) since it allows us to call the base class constructor from the current constructor and initialize all the appropriate objects.
+Ex. class DemoComponent extends React.Component{
+constructor(props){
+    super(props)
+	    this.state = {
+		name:’Component 1’,
+		type: ‘Class Component’
+	    }
+}
+
+	render(){
+	    return(
+		<div>
+		<p>This is a class based React Component!</p>
+		</div>
+    );
+	}
+
+
+       }
+
+We can use composition to compose multiple React components. This is a small example of nesting React components.
+
+Ex. 	
+	class ParentComponent extends React.Component{
+		constructor(props){
+			super(props);
+		}
+		render(){
+			return(
+				<div>
+					<p>This is a parent component!</p>
+					<ChildComponent />
+				</div>
+			);
+		}
+	}
+
+class ChildComponent extends React.component{
+	constructor(props){
+		super(props);
+	}
+	render(){
+		return(
+		<div>
+			<p>This is a child component!</p>
+		</div>
+		);
+	}
+}
+
+Since wrapping all the elements within a <div> will make the application render an extra <div> and to avoid this, we can wrap all the statements within a fragment tag <>..</>.
+This would prevent our application from rendering an extra div.
+
+5. Passing props to components:
+- You can pass props to stateless components:
+<Welcome name=’Kavin’ />
+and then use this prop in a functional component as:
+const Welcome = (props) => {
+<div>
+	<p>Welcome, {props.name}!</p>
+</div>
+}
+- You can also pass an array to a functional component as:
+<ChildComponent colors={[‘red’, ‘blue’, ‘green’]} />
+and then use this prop in a functional component as:
+
+const ChildComponent = (props) => <p>{props.colors.join(', ')}</p>
+
+- If you are passing a string as a prop, then you can enclose it with double quotes.
+If you are passing anything else, then you need to enclose it within curly braces {}, since it is Javascript.
+
+
+6. Passing default props:
+We can assign default props for the components. You can override the default prop values by assigning it as discussed it in point 5
+Ex. MyComponent.defaultProps = {location:’San Francisco’, timezone:’PST’}
+
+7. Assigning Types using Prop Types:
+We can assign types to types to props using PropTypes in React.
+Ex. Component.propTypes = {handleClick: PropTypes.func.isRequired}
+Learn more about it here:
+https://legacy.reactjs.org/docs/typechecking-with-proptypes.html#proptypes
+
+8. Accessing props:
+To access props in a class component itself, we need to use this.props.<propname>. We need to enclose the statement in braces since it is javaScript.
+Ex. {this.props.name}
+
+
+9. Stateful Components:
+We can store the state of components by defining the state within them.
+
+Ex. this.state = {
+	Name: ‘kavin’,
+Age: 25
+      }
+Now, once we store the state, we can render the state in the UI by using curly braces
+
+…..
+return (
+	<div>
+		<p>Welcome, {this.state.name}!</p>
+</div>
+);
+Another way: By declaring it in a const in render method and then accessing it.
+…
+render(){
+const name=this.state.name;
+return (
+	const name=this.state.name;
+	<div>
+		<p>{name}</p>
+</div>
+);
+}
+
+
+10. Setting State:
+We can set the state by using this.setState({}). The curly braces define the object which will replace the current state.
+ex . this.setState({
+	name:’kavin’,
+	Age: 30
+})
+
+
+11. Binding methods to class:
+We can access the props and state of a class in a method by binding the method to the class using this keyword.
+
+
+Ex. We can bind the handleClick method of a class in the following way.
+this.handleClick = this.handleClick.bind(this);
+
+12. Using previous state to update the state:
+The setState() method updates state asynchronously and there can be several update calls stacked when we make a new call to setState. Hence, we should pass the current state when we need to update the state based on the current state.
+Ex. this.setState((state, props) => ({
+	counter:state.counter+1
+}));
+
+13. Passing state and callbacks as props to child components:
+We can pass state and callbacks as props to child components and access them using this.props.<propname>
+Ex. <Navbar name={this.state.name}/>
+<h1>Hello, my name is: {this.props.name}</h1>
+
+<input value={this.props.input} onChange={this.props.handleChange} />
+
+
+
+14. Using React lifecycle method componentDidMount():
+In React, we normally place all API calls in componentDidMount() lifecycle method. This method is called after a component is mounted. Any calls to setState() inside this method will result in re-rendering of the component.
+
+
+15. Optimize Re-Renders using shouldComponentUpdate():
+In React, any update to setState() will force re-render of the components. However, we can prevent re-rendering by using shouldComponentUpdate() - which should return true when we want the component to re-render and false when re-rendering is not required.
+
+
+16. Applying styles to JSX elements:
+We can apply styles to JSX elements by assigning an object instead of a string. The only difference is that all kebab-style elements (font-size) must be replaced with camelCase.
+Ex. <div style={{color: "yellow", fontSize: 16}}>Mellow Yellow</div>
+
+
+17. Conditional rendering using concise syntax:
+We can use if else to render conditionally. However, it is very verbose and we need to write it outside the return statement in the render() method.
+As a  result, we can use && and ternary operators for conditional rendering.
+
+Ex. 1. {condition && <p>This is conditional rendering</p>}
+The above statement will ensure that <p> is rendered only if the condition is true.
+Ex. 2. {this.state.userAge? (this.state.userAge<18?buttonThree:buttonTwo) :buttonOne}
+
+We can also extend this functionality to render conditionally from props and for inline styles
+
+
+18. Dynamically Render elements using Array.map() and Array.filter():
+Sometimes, we need to render the components based on unknown number of elements. For this, we can use Array.map() to dynamically render the elements based on its size.
+
+const renderFrameworks = frontEndFrameworks.map((item,index)=> <li key={index}>{item}</li>)
+
+We can also use Array.filter() to filter elements in an array before rendering them using Array.map()
+
+
+19. Rendering React on the server:
+Most of the times, we render React on client side. However, for fast page load experience, we can render react on the server side using Node.
+Another advantage is that it helps web crawlers and search engines to index the content of web pages.
+This is possible using the ReactDOMServer.render() method.
+Ex. ReactDOMServer.render(<App />)
+
+20. State Hooks:
+
